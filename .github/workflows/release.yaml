@@ -72,9 +72,9 @@ jobs:
           upload_resp=$(
             curl --silent --show-error --fail-with-body \
               -X POST \
-              -H "Authorization: Bearer ${ACCESS_TOKEN}"
+              -H "Authorization: Bearer ${ACCESS_TOKEN}" \
               -H "Content-Type: application/zip" \
-              --data-binnary @./raindrop-sync-for-chrome.zip \
+              --data-binary @./raindrop-sync-for-chrome.zip \
               "https://chromewebstore.googleapis.com/upload/v2/publishers/${PUBLISHER_ID}/items/${EXTENSION_ID}:upload"
           )
           echo "Upload response: ${upload_resp}"
@@ -83,6 +83,6 @@ jobs:
             curl --silent --show-error --fail-with-body \
               -X POST \
               -H "Authorization: Bearer ${ACCESS_TOKEN}"
-              "https://chromewebstore.googleapis.com/upload/v2/publishers/${PUBLISHER_ID}/items/${EXTENSION_ID}:publish"
+              "https://chromewebstore.googleapis.com/v2/publishers/${PUBLISHER_ID}/items/${EXTENSION_ID}:publish"
           )
           echo "Publish response: ${publish_resp}"
