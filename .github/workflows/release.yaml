@@ -80,10 +80,30 @@ jobs:
           )
           echo "Upload response: ${upload_resp}"
 
+          upload_state=$(jq -r '.uploadState // empty' <<< "${upload_resp}")
+          for ((attempt = 0; attempt < 30; attempt++)); do
+            if [[ "${upload_state}" != "IN_PROGRESS" ]]; then
+              break
+            fi
+            sleep 5
+            status_resp=$(
+              curl --silent --show-error --fail-with-body --max-time 10 \
+                -H "Authorization: Bearer ""${ACCESS_TOKEN}" \
+                "https://chromewebstore.googleapis.com/v2/publishers/${PUBLISHER_ID}/items/${EXTENSION_ID}:fetchStatus"
+            )
+            echo "Upload status response: ${status_resp}"
+            upload_state=$(jq -r '.lastAsyncUploadState // empty' <<< "${status_resp}")
+          done
+
+          if [[ "${upload_state}" != "SUCCEEDED" ]]; then
+            echo "Upload did not succeed: ${upload_state:-missing state}" >&2
+            exit 1
+          fi
+
           publish_resp=$(
             curl --silent --show-error --fail-with-body \
+              "https://chromewebstore.googleapis.com/v2/publishers/${PUBLISHER_ID}/items/${EXTENSION_ID}:publish" \
               -X POST \
               -H "Authorization: Bearer ${ACCESS_TOKEN}"
-              "https://chromewebstore.googleapis.com/v2/publishers/${PUBLISHER_ID}/items/${EXTENSION_ID}:publish"
           )
           echo "Publish response: ${publish_resp}"
