@@ -50,12 +50,39 @@ jobs:
           files: |
             raindrop-sync-for-chrome.zip
 
-      - name: Publish to Chrome Web Store
-        uses: MobileFirstLLC/cws-publish@569e87bc9a54ad7712ba6dc154a110d88af63b85 # 2.1.1
+      - name: Authenticate to Google Cloud
+        uses: google-github-actions/auth@7c6bc770dae815cd3e89ee6cdf493a5fab2cc093 # v3.0.0
+        id: gcp-auth
         with:
-          action: publish
-          extension_id: ${{ vars.CWS_EXTENSION_ID }}
-          client_id: ${{ secrets.CWS_CLIENT_ID }}
-          client_secret: ${{ secrets.CWS_CLIENT_SECRET }}
-          refresh_token: ${{ secrets.CWS_REFRESH_TOKEN }}
-          zip_file: ./raindrop-sync-for-chrome.zip
+          workload_identity_provider: ${{ vars.GCP_WORKLOAD_IDENTITY_PROVIDER }}
+          service_account: ${{ vars.GCP_CWS_PUBLISHER_SA }}
+          token_format: access_token
+          access_token_scopes: https://www.googleapis.com/auth/chromewebstore
+
+      - name: Publish to Chrome Web Store
+        env:
+          ACCESS_TOKEN: ${{ steps.gcp-auth.outputs.access_token }}
+          PUBLISHER_ID: ${{ vars.CWS_PUBLISHER_ID }}
+          EXTENSION_ID: ${{ vars.CWS_EXTENSION_ID }}
+        run: |
+          set -o errexit
+          set -o nounset
+          set -o pipefail
+
+          upload_resp=$(
+            curl --silent --show-error --fail-with-body \
+              -X POST \
+              -H "Authorization: Bearer ${ACCESS_TOKEN}"
+              -H "Content-Type: application/zip" \
+              --data-binnary @./raindrop-sync-for-chrome.zip \
+              "https://chromewebstore.googleapis.com/upload/v2/publishers/${PUBLISHER_ID}/items/${EXTENSION_ID}:upload"
+          )
+          echo "Upload response: ${upload_resp}"
+
+          publish_resp=$(
+            curl --silent --show-error --fail-with-body \
+              -X POST \
+              -H "Authorization: Bearer ${ACCESS_TOKEN}"
+              "https://chromewebstore.googleapis.com/upload/v2/publishers/${PUBLISHER_ID}/items/${EXTENSION_ID}:publish"
+          )
+          echo "Publish response: ${publish_resp}"
