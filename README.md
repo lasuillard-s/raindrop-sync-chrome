@@ -6,7 +6,7 @@
 
 A Chrome browser extension for syncing bookmarks with Raindrop.io.
 
-## ✨ Features
+## Features
 
 Raindrop Sync for Chrome keeps a local copy of your Raindrop.io bookmarks in Chrome's native bookmark store.
 
@@ -20,7 +20,7 @@ Planned features:
 - [ ] Two-way sync between Raindrop.io and Chrome Bookmarks
 - [ ] Support for additional browsers
 
-## 📱 Use cases
+## Use cases
 
 The main reason to use this extension is speed. By storing your Raindrop.io bookmarks directly in Chrome, you can search and browse them without waiting for the official extension's UI.
 
@@ -30,16 +30,16 @@ For example, you can use the Raycast [Browser Bookmarks](https://www.raycast.com
 
 ![Browser bookmarks plugin example](docs/raycast-browser-bookmark-plugin-example.png)
 
-## 🚀 Getting started
+## Getting started
 
 > [!WARNING]
 > This project is still early. Some workflows are incomplete or buggy, and there is a risk of breaking your bookmarks. Back up your bookmarks before using the extension.
 
-### 🛠️ Install from the Chrome Web Store
+### Install from the Chrome Web Store
 
 For the normal release flow, install the extension from the [Chrome Web Store](https://chromewebstore.google.com/detail/raindrop-sync-for-chrome/iacjnnndmkebkjdcdedfbmccofnmaojf).
 
-### 👟 Setting up the extension
+### Setting up the extension
 
 1. Open the extension's Options page.
 
@@ -61,7 +61,7 @@ For the normal release flow, install the extension from the [Chrome Web Store](h
 
    ![Popup Start sync button](docs/images/popup-trigger-sync.png)
 
-### 📦 Installing a release build
+### Installing a release build
 
 You can install any published version of the extension, including older releases, by following these steps:
 
@@ -80,11 +80,11 @@ You can install any published version of the extension, including older releases
 
    ![Chrome Extension Installed](docs/images/chrome-extension-installed.png)
 
-## 💖 Contributing
+## Contributing
 
 Please refer to [CONTRIBUTING.md](./CONTRIBUTING.md) for more information on how to contribute to this project.
 
-## 📜 License
+## License
 
 Copyright (C) 2026 Yuchan Lee
 
