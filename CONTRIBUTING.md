@@ -1,16 +1,16 @@
-# ❤️‍🔥 Contributing to this project
+# Contributing to this project
 
 Thank you for your interest in contributing to **Raindrop Sync for Chrome**!
 
-## 🐛 Reporting issues
+## Reporting issues
 
 Please report issues in the [GitHub issue tracker](https://github.com/lasuillard-s/raindrop-sync-chrome/issues). Search for existing issues first to avoid duplicates.
 
-## 🏗️ Project overview
+## Project overview
 
 This project is a Chrome extension for syncing bookmarks from Raindrop.io into Chrome bookmarks. It uses the Raindrop client, Chrome extension APIs, and a Svelte-based UI.
 
-### 🛠️ Tech stack
+### Tech stack
 
 - [Svelte](https://svelte.dev/)
 - [TypeScript](https://www.typescriptlang.org/)
@@ -18,7 +18,7 @@ This project is a Chrome extension for syncing bookmarks from Raindrop.io into C
 - [ESLint](https://eslint.org/), [Prettier](https://prettier.io/) for linting and formatting
 - [Vitest](https://vitest.dev/) and [Playwright](https://playwright.dev/)
 
-### 📂 Key directory structure
+### Key directory structure
 
 - `docs/`: Documentation resources
 - `e2e/`: End-to-end tests and helpers
@@ -30,7 +30,7 @@ This project is a Chrome extension for syncing bookmarks from Raindrop.io into C
 - `manifest.config.ts`: Extension manifest configuration
 - `package.json`: Project metadata and dependencies
 
-## 🔧 Set up the development environment
+## Set up the development environment
 
 This repository uses [Nix Flakes](https://nix.dev/concepts/flakes.html) for the development shell. The shell installs the following tools:
 
@@ -42,15 +42,15 @@ Run `nix develop` to enter the development shell and `just install` to install J
 
 If you prefer a containerized setup, copy the checked-in `.devcontainer.example` folder to `.devcontainer` and use that local directory.
 
-## ✅ Verifying changes
+## Verifying changes
 
 Run `just ci` before opening a pull request. This checks code formatting, linting, and tests.
 
-## ✨ Submitting changes
+## Submitting changes
 
 Please submit pull requests on GitHub. Keep changes focused, and make sure the relevant checks pass before requesting review.
 
-## 🚀 Release process
+## Release process
 
 Releases are prepared and published through GitHub Actions:
 
