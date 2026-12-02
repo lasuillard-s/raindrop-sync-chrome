@@ -75,9 +75,9 @@
       <ExclamationCircleSolid class="text-orange-600" size="sm" />
       <P class="font-medium text-orange-800">Update</P>
     </div>
-    <P class="text-2xl font-bold text-orange-600"
-      >{diff.inBothButDifferent.length}</P
-    >
+    <P class="text-2xl font-bold text-orange-600">
+      {diff.inBothButDifferent.length}
+    </P>
     <P class="mb-3 text-sm text-orange-800">Items to be updated</P>
     <Accordion>
       <AccordionItem>

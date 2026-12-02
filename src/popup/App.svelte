@@ -122,9 +122,9 @@
       {latestSyncEvent?.toMessage() ?? ""}
     </p>
     <p class="mt-4 text-sm text-gray-600">
-      Last sync: <span class="font-medium text-gray-800"
-        >{formatLastSync(lastSyncTime)}</span
-      >
+      Last sync: <span class="font-medium text-gray-800">
+        {formatLastSync(lastSyncTime)}
+      </span>
     </p>
 
     <!-- Force Sync Toggle -->
@@ -140,8 +140,10 @@
     <div class="flex items-center justify-end">
       <A
         onclick={openOptionsPage}
-        class="text-sm text-blue-600 hover:text-blue-700">Settings</A
+        class="text-sm text-blue-600 hover:text-blue-700"
       >
+        Settings
+      </A>
     </div>
   </div>
 </main>

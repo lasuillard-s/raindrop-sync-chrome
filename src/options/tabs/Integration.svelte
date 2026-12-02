@@ -71,12 +71,12 @@
     <!-- API Credentials Section -->
     <div class="rounded-lg border border-gray-200 bg-white p-6 shadow-sm">
       <div class="mb-6 border-b border-gray-200 pb-4">
-        <Heading tag="h4" class="text-xl font-bold text-gray-900"
-          >Raindrop.io Integration</Heading
-        >
-        <P class="mt-2 text-sm text-gray-600"
-          >Connect your Raindrop.io account to sync bookmarks</P
-        >
+        <Heading tag="h4" class="text-xl font-bold text-gray-900">
+          Raindrop.io Integration
+        </Heading>
+        <P class="mt-2 text-sm text-gray-600">
+          Connect your Raindrop.io account to sync bookmarks
+        </P>
       </div>
 
       <!-- Registration Guide -->
@@ -118,8 +118,9 @@
                 <div class="mt-2">
                   Enter a name like <code
                     class="rounded bg-white px-1 py-0.5 font-mono text-xs"
-                    >Raindrop Sync for Chrome</code
-                  > and agree to the Terms of Service
+                  >
+                    Raindrop Sync for Chrome
+                  </code> and agree to the Terms of Service
                 </div>
               </li>
 
@@ -138,27 +139,35 @@
                 <ul class="mt-2 ml-4 space-y-1 text-xs">
                   <li class="list-disc">
                     <strong>Name:</strong>
-                    <code class="rounded bg-white px-1 py-0.5 font-mono text-xs"
-                      >Raindrop Sync for Chrome</code
+                    <code
+                      class="rounded bg-white px-1 py-0.5 font-mono text-xs"
                     >
+                      Raindrop Sync for Chrome
+                    </code>
                   </li>
                   <li class="list-disc">
                     <strong>Description:</strong>
-                    <code class="rounded bg-white px-1 py-0.5 font-mono text-xs"
-                      >{extensionDescription}</code
+                    <code
+                      class="rounded bg-white px-1 py-0.5 font-mono text-xs"
                     >
+                      {extensionDescription}
+                    </code>
                   </li>
                   <li class="list-disc">
                     <strong>Site:</strong>
-                    <code class="rounded bg-white px-1 py-0.5 font-mono text-xs"
-                      >https://{extensionId}.chromiumapp.org/</code
+                    <code
+                      class="rounded bg-white px-1 py-0.5 font-mono text-xs"
                     >
+                      https://{extensionId}.chromiumapp.org/
+                    </code>
                   </li>
                   <li class="list-disc">
                     <strong>Redirect URI:</strong>
-                    <code class="rounded bg-white px-1 py-0.5 font-mono text-xs"
-                      >https://{extensionId}.chromiumapp.org/</code
+                    <code
+                      class="rounded bg-white px-1 py-0.5 font-mono text-xs"
                     >
+                      https://{extensionId}.chromiumapp.org/
+                    </code>
                   </li>
                   <li class="list-disc">
                     <strong>Cover:</strong> Upload an image if desired
@@ -191,9 +200,9 @@
       <!-- OAuth Credentials -->
       <div class="mb-6">
         <div class="mb-4 rounded-lg border border-blue-200 bg-blue-50 p-4">
-          <P class="mb-2 text-sm font-semibold text-blue-900"
-            >🔐 OAuth Application</P
-          >
+          <P class="mb-2 text-sm font-semibold text-blue-900">
+            🔐 OAuth Application
+          </P>
           <P class="mb-3 text-xs text-blue-700">
             Register your application with Raindrop.io to get started. You'll
             need to create an OAuth application at
@@ -215,9 +224,9 @@
             </SecretInput>
           </div>
           <div class="mt-4 flex justify-end">
-            <Button onclick={launchWebAuthFlow} class="px-6"
-              >🔗 Authorize with Raindrop.io</Button
-            >
+            <Button onclick={launchWebAuthFlow} class="px-6">
+              🔗 Authorize with Raindrop.io
+            </Button>
           </div>
         </div>
       </div>
@@ -225,9 +234,9 @@
       <!-- Access Tokens -->
       <div class="mb-6">
         <div class="rounded-lg border border-gray-200 bg-gray-50 p-4">
-          <P class="mb-2 text-sm font-semibold text-gray-700"
-            >🎫 Access Tokens</P
-          >
+          <P class="mb-2 text-sm font-semibold text-gray-700">
+            🎫 Access Tokens
+          </P>
           <P class="mb-3 text-xs text-gray-600">
             Tokens are automatically generated after authorization. For testing,
             you can also use a test token from your Raindrop.io account

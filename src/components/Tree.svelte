@@ -60,17 +60,17 @@
             <ChevronDownOutline class="h-3.5 w-3.5 shrink-0 text-gray-600" />
           {/if}
           <strong class="text-sm">📁 {nodeTitle}</strong>
-          <span class="text-xs font-normal text-gray-500"
-            >({descendantCount})</span
-          >
+          <span class="text-xs font-normal text-gray-500">
+            ({descendantCount})
+          </span>
         </button>
       {:else}
         <span class="inline-flex items-center gap-1.5 px-1.5 py-0.5">
           <span class="h-3.5 w-3.5"></span>
           <strong class="text-sm">📁 {nodeTitle}</strong>
-          <span class="text-xs font-normal text-gray-500"
-            >({descendantCount})</span
-          >
+          <span class="text-xs font-normal text-gray-500">
+            ({descendantCount})
+          </span>
         </span>
       {/if}
     </div>
@@ -82,8 +82,10 @@
         target="_blank"
         rel="noopener noreferrer"
         class="text-sm text-blue-600 transition-colors hover:text-blue-700 hover:underline"
-        data-testid={`${pathString}::link`}>🔖 {nodeTitle}</a
+        data-testid={`${pathString}::link`}
       >
+        🔖 {nodeTitle}
+      </a>
     </div>
   {/if}
   {#if hasChildren && !collapsed}
