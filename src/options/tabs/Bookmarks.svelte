@@ -251,18 +251,18 @@
     <div class="flex items-start gap-3">
       <span class="text-xl leading-none">⚠️</span>
       <div class="space-y-1">
-        <P class="font-semibold text-amber-900"
-          >Back up your bookmarks before syncing</P
-        >
+        <P class="font-semibold text-amber-900">
+          Back up your bookmarks before syncing
+        </P>
         <P class="text-sm text-amber-800">
           Back up your Chrome bookmarks before syncing. This extension is still
           early in development, unstable, and may make breaking bookmark changes
           at any time.
         </P>
         <P class="text-sm text-amber-800">
-          To back up your bookmarks, go to <b
-            >Bookmarks Manager (chrome://bookmarks)</b
-          >, click the
+          To back up your bookmarks, go to <b>
+            Bookmarks Manager (chrome://bookmarks)
+          </b>, click the
           <b>⋮</b>
           symbol at the top right, and select <b>Export bookmarks</b>. Save the
           file somewhere safe so you can restore if needed.
@@ -274,9 +274,9 @@
   <!-- Sync Settings Section -->
   <div class="mt-6 rounded-lg border border-gray-200 bg-white p-6 shadow-sm">
     <div class="mb-6 border-b border-gray-200 pb-4">
-      <Heading tag="h5" class="text-xl font-bold text-gray-900"
-        >Sync Settings</Heading
-      >
+      <Heading tag="h5" class="text-xl font-bold text-gray-900">
+        Sync Settings
+      </Heading>
       <P class="mt-2 text-sm text-gray-600">
         Configure automatic synchronization behavior and target location
       </P>
@@ -289,9 +289,9 @@
           <div class="flex items-center justify-between">
             <div>
               <P class="text-sm font-medium text-gray-900">Enable AutoSync</P>
-              <P class="text-xs text-gray-500"
-                >Automatically sync bookmarks in background</P
-              >
+              <P class="text-xs text-gray-500">
+                Automatically sync bookmarks in background
+              </P>
             </div>
             <Toggle bind:checked={autoSyncEnabled} />
           </div>
@@ -557,9 +557,9 @@
     <div class="mb-4 flex items-center justify-between">
       <div>
         <P class="font-semibold text-gray-800">3. Plan</P>
-        <P class="mt-1 text-sm text-gray-600"
-          >Build the sync plan before applying changes.</P
-        >
+        <P class="mt-1 text-sm text-gray-600">
+          Build the sync plan before applying changes.
+        </P>
       </div>
       <Button
         size="xs"
@@ -599,9 +599,9 @@
 
   <div class="mt-6 rounded-lg border border-blue-200 bg-blue-50 p-6 shadow-sm">
     <div class="mb-6 border-b border-blue-200 pb-4">
-      <Heading tag="h5" class="text-xl font-bold text-blue-900"
-        >4. Apply</Heading
-      >
+      <Heading tag="h5" class="text-xl font-bold text-blue-900">
+        4. Apply
+      </Heading>
       <P class="mt-2 text-sm text-blue-700">
         Apply the planned synchronization from Raindrop.io to Chrome with custom
         options
