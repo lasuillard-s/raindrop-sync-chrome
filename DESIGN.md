@@ -77,7 +77,9 @@ These are not rules. Leave them alone unless the task is about them, and do not 
 **Design tool: Penpot.** Show and discuss mockups there. Comments on the mockup are the feedback.
 
 - A new page, tab, or dialog, or a change of layout, gets a mockup before code. Anything smaller goes straight to code, with the screen before and after.
-- The file `Raindrop Sync for Chrome UI` holds the current screens, drawn from the code. Copy a screen to start a mockup and leave the original in place. Its tokens carry the theme's names, such as `primary.700`.
+- The file `Raindrop Sync for Chrome UI` holds the current screens, drawn from the code, in the light theme only. It is shared as a library, and each screen in it is a component. Change it only when a screen ships. Its tokens carry the theme's names, such as `primary.700`.
+- Each piece of work gets its own file in the same project, named after its issue, such as `#210 Two-way sync`, or after the change when there is no issue. Connect it to `Raindrop Sync for Chrome UI`, take its tokens from there, place the closest screen, and detach that copy before editing. The parts inside stay linked. Stacked pull requests for one feature share a file. Use pages for alternatives within that work.
+- When two files change the same screen, the one that ships first updates `Raindrop Sync for Chrome UI`. Redraw the other from it before continuing.
 - The code is the source of truth. Never change code to match an outdated drawing. The [page snapshots](./e2e/) that the end-to-end tests compare show how the main screens are really built.
 - Each screen names the commit it was drawn from. Before copying a screen, list what has changed since its commit:
 
@@ -85,4 +87,4 @@ These are not rules. Leave them alone unless the task is about them, and do not 
   git log --oneline <commit>..HEAD -- src/app.css src/components src/options src/popup package-lock.json
   ```
 
-  `package-lock.json` is included because a Flowbite or Tailwind update can change how a screen looks. Redraw only the screen you are about to use. After a mockup ships, replace the current screen with the built one. In both cases, write the new commit beside that screen and leave the others as they are.
+  `package-lock.json` is included because a Flowbite or Tailwind update can change how a screen looks. Redraw only the screen you are about to use. After a mockup ships, replace the current screen in `Raindrop Sync for Chrome UI` with the built one. In both cases, write the new commit beside that screen and leave the others as they are.
