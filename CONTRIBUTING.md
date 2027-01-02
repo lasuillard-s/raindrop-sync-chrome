@@ -50,6 +50,8 @@ Run `just ci` before opening a pull request. This checks code formatting, lintin
 
 Please submit pull requests on GitHub. Keep changes focused, and make sure the relevant checks pass before requesting review.
 
+If a change affects what the extension shows, read [DESIGN.md](./DESIGN.md) first. It lists the colors, components, and states to reuse, and says when a change needs a mockup.
+
 ## Release process
 
 Releases are prepared and published through GitHub Actions:
